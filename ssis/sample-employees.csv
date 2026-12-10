@@ -1,0 +1,4 @@
+FirstName,LastName,Email,DepartmentName,HireDate,IsActive
+Jamie,Rivera,jamie.rivera@example.test,Engineering,2024-02-19,true
+Morgan,Diaz,morgan.diaz@example.test,Operations,2023-08-07,true
+Casey,Park,casey.park@example.test,Unknown,2022-11-03,true
