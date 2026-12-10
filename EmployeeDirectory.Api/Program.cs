@@ -54,7 +54,8 @@ app.MapGet("/api/employees", async (
         employees = employees.Where(e => e.IsActive);
 
     var result = await employees.OrderBy(e => e.LastName).ThenBy(e => e.FirstName)
-        .Select(e => ToResponse(e)).ToListAsync();
+        .Select(e => new EmployeeResponse(e.Id, e.FirstName, e.LastName, e.Email,
+            e.DepartmentId, e.Department.Name, e.HireDate, e.IsActive)).ToListAsync();
     return Results.Ok(result);
 });
 
@@ -132,7 +133,7 @@ static Dictionary<string, string[]> Validate(EmployeeInput input)
         errors["firstName"] = ["First name is required and must be at most 80 characters."];
     if (string.IsNullOrWhiteSpace(input.LastName) || input.LastName.Trim().Length > 80)
         errors["lastName"] = ["Last name is required and must be at most 80 characters."];
-    if (input.Email.Trim().Length > 254 || !new EmailAddressAttribute().IsValid(input.Email.Trim()))
+    if (string.IsNullOrWhiteSpace(input.Email) || input.Email.Trim().Length > 254 || !new EmailAddressAttribute().IsValid(input.Email.Trim()))
         errors["email"] = ["Enter a valid email address (maximum 254 characters)."];
     if (input.DepartmentId <= 0)
         errors["departmentId"] = ["Choose a department."];
